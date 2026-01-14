@@ -1,0 +1,212 @@
+.products {
+  padding: 8rem 2rem;
+  background: #0a0a0a;
+  position: relative;
+}
+
+.products::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(180, 60, 40, 0.3),
+    transparent
+  );
+}
+
+.products-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.products-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-description {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 1.1rem;
+  color: #999;
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+  line-height: 1.8;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 6rem;
+}
+
+.logistics-section {
+  margin-top: 6rem;
+}
+
+.logistics-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: rgba(26, 26, 26, 0.6);
+  border: 1px solid rgba(180, 60, 40, 0.2);
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  padding: 1rem;
+}
+
+.logistics-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.logistics-table thead tr {
+  background: linear-gradient(135deg, rgba(180, 60, 40, 0.2) 0%, rgba(180, 60, 40, 0.1) 100%);
+}
+
+.logistics-table th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b43c28;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid rgba(180, 60, 40, 0.3);
+}
+
+.logistics-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(180, 60, 40, 0.1);
+}
+
+.logistics-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.logistics-table tbody tr:hover {
+  background: rgba(180, 60, 40, 0.08);
+}
+
+.logistics-table td {
+  padding: 1.25rem 1rem;
+  font-size: 0.95rem;
+  color: #d0d0d0;
+}
+
+.product-name-cell .cell-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product-name-cell .product-name {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.product-name-cell .product-holes {
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 400;
+}
+
+.number-cell {
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.number-cell.highlight {
+  color: #b43c28;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Responsive table */
+@media (max-width: 1200px) {
+  .logistics-table {
+    font-size: 0.9rem;
+  }
+
+  .logistics-table th,
+  .logistics-table td {
+    padding: 1rem 0.75rem;
+  }
+}
+
+@media (max-width: 968px) {
+  .products {
+    padding: 5rem 1.5rem;
+  }
+
+  .products-header {
+    margin-bottom: 3rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .logistics-section {
+    margin-top: 4rem;
+  }
+
+  .table-wrapper {
+    border-radius: 0;
+    clip-path: none;
+    padding: 0.5rem;
+  }
+
+  .logistics-table {
+    font-size: 0.85rem;
+  }
+
+  .logistics-table th,
+  .logistics-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .product-name-cell .product-name {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logistics-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Make table scrollable on mobile */
+  .table-wrapper {
+    max-width: 100%;
+  }
+
+  .logistics-table {
+    min-width: 800px;
+  }
+}

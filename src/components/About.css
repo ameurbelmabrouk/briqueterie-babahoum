@@ -1,0 +1,260 @@
+.about {
+  padding: 8rem 2rem;
+  background: #141414;
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(180, 60, 40, 0.3),
+    transparent
+  );
+}
+
+.about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b43c28;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 0.5rem 1.5rem;
+  background: rgba(180, 60, 40, 0.1);
+  border: 1px solid rgba(180, 60, 40, 0.2);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.section-title span {
+  color: #ffffff;
+}
+
+.section-title .highlight {
+  color: #b43c28;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.about-intro {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #d0d0d0;
+  font-weight: 400;
+}
+
+.about-intro strong {
+  color: #b43c28;
+  font-weight: 600;
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(180, 60, 40, 0.05);
+  border-left: 3px solid #b43c28;
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  background: rgba(180, 60, 40, 0.1);
+  transform: translateX(5px);
+}
+
+.detail-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: #b43c28;
+}
+
+.detail-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-content h4 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-content p {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #999;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.about-description {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #b0b0b0;
+  font-weight: 400;
+}
+
+.about-figures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.figure-card {
+  background: rgba(26, 26, 26, 0.8);
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(180, 60, 40, 0.2);
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  transition: all 0.4s ease;
+  animation: fadeInScale 0.6s ease-out both;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.figure-card:hover {
+  transform: translateY(-8px);
+  border-color: #b43c28;
+  box-shadow: 0 15px 40px rgba(180, 60, 40, 0.2);
+}
+
+.figure-icon {
+  width: 60px;
+  height: 60px;
+  color: #b43c28;
+  margin-bottom: 1.5rem;
+}
+
+.figure-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.figure-value {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.figure-label {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .about-figures {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 5rem 1.5rem;
+  }
+
+  .about-header {
+    margin-bottom: 3rem;
+  }
+
+  .about-intro {
+    font-size: 1.1rem;
+  }
+
+  .detail-item {
+    padding: 1.25rem;
+  }
+
+  .detail-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .figure-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .figure-value {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-figures {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
